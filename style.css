@@ -1,0 +1,38 @@
+:root {
+  --primary-color: #0e4cd0;
+  --text-color: #545a63;
+  --bg-color: #f8fafc;
+}
+
+body {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  color: var(--primary-color);
+}
+
+h2 {
+  color: var(--primary-color);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+a {
+  color: var(--primary-color);
+}
+
+footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--primary-color);
+} 

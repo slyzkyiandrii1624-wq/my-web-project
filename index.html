@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Андрій Слизький | Портфоліо</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -12,20 +12,24 @@
 <body>
   <header>
     <h1>Андрій Слизький</h1>
-   <nav>
-  <ul>
-    <li><a href="#about">Про мене</a></li>
-    <li><a href="#skills">Навички</a></li>
-    <li><a href="#projects">Проєкти</a></li>
-    <li><a href="#contacts">Контакти</a></li>
-  </ul>
-</nav>
+    <nav>
+      <ul>
+        <li><a href="#about">Про мене</a></li>
+        <li><a href="#skills">Навички</a></li>
+        <li><a href="#projects">Проєкти</a></li>
+        <li><a href="#contacts">Контакти</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button id="theme-toggle" type="button">Змінити тему</button>
+      <button id="open-modal" type="button">Контакти</button>
+    </div>
   </header>
 
   <main>
     <section id="about">
       <h2>Про мене</h2>
-       <img src="photo.png" alt="Портрет Андрія Слизького" width="200" height="200">
+      <img src="photo.png" alt="Портрет Андрія Слизького" width="200" height="200">
       <p>Студент 3 курсу Черкаського національного університету імені Богдана Хмельницького.</p>
     </section>
 
@@ -37,23 +41,27 @@
         <li>HTML, CSS, Git та GitHub</li>
       </ul>
     </section>
-<section id="projects">
-  <h2>Проєкти</h2>
-  <div class="projects-container">
-    <article class="project-card">
-      <h3>Розробка сайту</h3>
-      <p>Сайт в GitHub .</p>
-    </article>
-    <article class="project-card">
-      <h3>Редагування сайту (наявного)</h3>
-      <p>Додаємо особисті дані в сайт.</p>
-    </article>
-    <article class="project-card">
-      <h3> Додавання до наявного сайту професійні інтерфейси/інтерфейс </h3>
-      <p>Опановування підходу - Mobile First.</p>
-    </article>
-  </div>
-</section>
+
+    <section id="projects">
+      <h2>Проєкти</h2>
+      <div class="projects-container">
+        <article class="project-card">
+          <h3>Розробка сайту</h3>
+          <p>Сайт на GitHub.</p>
+        </article>
+        <article class="project-card">
+          <h3>Редагування сайту (наявного)</h3>
+          <p>Додаємо особисті дані в сайт.</p>
+        </article>
+        <article class="project-card">
+          <h3>Додавання до наявного сайту професійні інтерфейси/інтерфейс</h3>
+          <p>Опановування підходу - Mobile First.</p>
+        </article>
+      </div>
+      <h3>Список проєктів</h3>
+      <ul id="projects-list"></ul>
+    </section>
+
     <section id="contacts">
       <h2>Контакти</h2>
       <p>Email: <a href="mailto:slyzkyi.andrii1624@vu.cdu.edu.ua">slyzkyi.andrii1624@vu.cdu.edu.ua</a></p>
@@ -63,5 +71,18 @@
   <footer>
     <p>© 2026 Андрій Слизький</p>
   </footer>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button id="close-modal" type="button">Закрити</button>
+      <form id="contact-form">
+        <label for="user-name">Ваше ім'я</label>
+        <input type="text" id="user-name" placeholder="Наприклад, Олена">
+        <button type="submit">Надіслати</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -101,3 +101,59 @@ footer {
     flex-direction: row;
   }
 }
+.header-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Темна тема */
+.dark-theme {
+  --primary-color: #8ab4f8;
+  background-color: #111;
+  color: #fff;
+}
+
+.dark-theme a {
+  color: #8ab4f8;
+}
+
+.dark-theme a:focus,
+.dark-theme button:focus {
+  outline-color: #fff;
+}
+
+/* Модальне вікно */
+.modal {
+  display: none;
+}
+
+.modal.is-open {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+  background: #fff;
+  color: #111;
+  padding: 1.5rem;
+  border-radius: 8px;
+  width: min(90%, 28rem);
+}
+
+/* Фокус у вікні має бути видно і в темній темі: фон вікна білий */
+.dark-theme .modal-content button:focus,
+.dark-theme .modal-content input:focus {
+  outline-color: #000;
+}
+
+@media (min-width: 768px) {
+  .header-actions {
+    margin-top: 0;
+  }
+}

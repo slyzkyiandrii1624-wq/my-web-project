@@ -1,21 +1,53 @@
- console.log("JS connected!");
+console.log("JS connected!");
 
-// Частина 2. Дані та відображення
-const myProjects = [
-  { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
-  { id: 2, title: "Магазин", tech: "JavaScript" }
+// Дані
+const projects = [
+  { id: 1, title: "Розробка сайту", tech: "HTML/CSS/GitHub Pages" },
+  { id: 2, title: "Редагування сайту", tech: "HTML/Git" },
+  { id: 3, title: "Професійні інтерфейси", tech: "CSS/Mobile First" }
 ];
 
-console.log(myProjects[0]);
-console.log(myProjects[0].title);
+// Шаблон картки
+function createProjectCard(project) {
+  return `
+    <article class="project-card">
+      <h3>${project.title}</h3>
+      <p>${project.tech}</p>
+    </article>
+  `;
+}
 
-const list = document.querySelector('#projects-list');
+// Рендеринг
+const container = document.querySelector('#projects-container');
 
-if (list) {
-  myProjects.forEach(project => {
-    const li = document.createElement('li');
-    li.textContent = project.title + " (" + project.tech + ")";
-    list.appendChild(li);
+function renderProjects(list) {
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = '<p class="empty">Нічого не знайдено</p>';
+    return;
+  }
+
+  container.innerHTML = list
+    .map(project => createProjectCard(project))
+    .join('');
+}
+
+renderProjects(projects);
+
+// Пошук
+const searchInput = document.querySelector('#search-input');
+
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    const value = searchInput.value.trim().toLowerCase();
+
+    const filtered = projects.filter(project =>
+      project.title.toLowerCase().includes(value) ||
+      project.tech.toLowerCase().includes(value)
+    );
+
+    renderProjects(filtered);
   });
 }
 

@@ -80,7 +80,8 @@ a {
 }
 
 a:focus,
-button:focus {
+button:focus,
+input:focus  {
   outline: 3px solid #000;
   outline-offset: 2px;
 }
@@ -119,7 +120,8 @@ footer {
 }
 
 .dark-theme a:focus,
-.dark-theme button:focus {
+.dark-theme button:focus,
+.dark-theme input:focus  {
   outline-color: #fff;
 }
 
@@ -156,4 +158,17 @@ footer {
   .header-actions {
     margin-top: 0;
   }
+}
+/* Пошук і порожній результат */
+#search-input {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
 }

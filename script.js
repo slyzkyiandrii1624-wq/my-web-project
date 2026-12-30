@@ -2,17 +2,32 @@ console.log("JS connected!");
 
 // Дані
 const projects = [
-  { id: 1, title: "Розробка сайту", tech: "HTML/CSS/GitHub Pages" },
-  { id: 2, title: "Редагування сайту", tech: "HTML/Git" },
-  { id: 3, title: "Професійні інтерфейси", tech: "CSS/Mobile First" }
+  {
+    id: 1,
+    title: "Розробка сайту",
+    tech: "HTML/CSS/GitHub Pages",
+    link: "https://slyzkyiandrii1624-wq.github.io/my-web-project/"
+  },
+  {
+    id: 2,
+    title: "Редагування сайту",
+    tech: "HTML/Git",
+    link: "https://github.com/slyzkyiandrii1624-wq/my-web-project"
+  },
+  {
+    id: 3,
+    title: "Професійні інтерфейси",
+    tech: "CSS/Mobile First",
+    link: ""
+  }
 ];
 
-// Шаблон картки
 function createProjectCard(project) {
   return `
     <article class="project-card">
       <h3>${project.title}</h3>
       <p>${project.tech}</p>
+      ${project.link ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer" aria-label="Відкрити проєкт: ${project.title}">Відкрити проєкт</a>` : ''}
     </article>
   `;
 }

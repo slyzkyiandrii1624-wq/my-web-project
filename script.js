@@ -77,22 +77,34 @@ if (themeBtn) {
 }
 
 // Частина 4. Модальне вікно
+// Частина 4. Модальне вікно
 const openBtn = document.querySelector('#open-modal');
 const closeBtn = document.querySelector('#close-modal');
 const modal = document.querySelector('#modal');
 
-if (openBtn && closeBtn && modal) {
-  openBtn.addEventListener('click', () => {
-    modal.classList.add('is-open');
-  });
+function openModal() {
+  modal.classList.add('is-open');
+}
 
-  closeBtn.addEventListener('click', () => {
-    modal.classList.remove('is-open');
+function closeModal() {
+  modal.classList.remove('is-open');
+  openBtn.focus();
+}
+
+if (openBtn && closeBtn && modal) {
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+
+  // клацання по затемненому фону (сам елемент #modal)
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      modal.classList.remove('is-open');
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
     }
   });
 }
